@@ -10,6 +10,7 @@ Preview any paper in your browser, or download a whole subject as a ZIP.
 [![Deploy](https://github.com/meoponly/OpenBoards/actions/workflows/deploy.yml/badge.svg)](https://github.com/meoponly/OpenBoards/actions/workflows/deploy.yml)
 ![No ads](https://img.shields.io/badge/ads-none-0f766e)
 ![No login](https://img.shields.io/badge/login-not%20needed-0f766e)
+![No trackers](https://img.shields.io/badge/trackers-none-0f766e)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20vanilla%20JS-44403c)
 
 [**Open the site**](https://meoponly.github.io/OpenBoards/) &nbsp;|&nbsp; [**Report a problem**](https://github.com/meoponly/OpenBoards/issues) &nbsp;|&nbsp; [**Made by @meoponly**](https://github.com/meoponly)
@@ -26,7 +27,7 @@ Preview any paper in your browser, or download a whole subject as a ZIP.
 - **ZIP downloads** for a whole subject, or in parts of 50 papers
 - **Light and dark mode**, remembered between visits
 - **Shareable links**, like `papers.html?subject=science`
-- **No ads, no login, no framework.** Plain HTML, CSS and JavaScript
+- **No ads, no login, no trackers, no framework.** Plain HTML, CSS and JavaScript
 
 ## How it works
 
@@ -47,12 +48,12 @@ OpenBoards/
 ├── papers.html                 the app: sidebar, filters, table, viewer
 ├── legal.html                  privacy policy and terms
 ├── sitemap.xml
+├── favicon.svg / .ico / .png   the OpenBoards icon
 ├── assets/
 │   ├── css/site.css            the whole theme (light + dark)
 │   ├── js/
 │   │   ├── config.js           site settings: repo, release URL, PDF locations
-│   │   ├── app.js              the papers app
-│   │   └── theme.js            light / dark switch
+│   │   └── app.js              the papers app and the light / dark switch
 │   └── data/papers.js          the list of every paper
 ├── papers/                     the PDFs, one folder per subject
 │   ├── math/  science/  social/  english/
