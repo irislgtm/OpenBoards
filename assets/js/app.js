@@ -225,7 +225,7 @@
     var small = document.createElement("small");
     small.textContent = "Paper " + (pos + 1) + " of " + current.length;
     $("v-title").appendChild(small);
-    $("v-frame").src = fileUrl(p);
+    OBPdf.show($("v-pages"), $("v-frame"), fileUrl(p));
     $("v-tab").href = "/view?s=" + p._s.key + "&n=" + p.n; $("v-dl").href = fileUrl(p);
     $("v-prev").disabled = pos === 0; $("v-next").disabled = pos === current.length - 1;
     document.title = "OpenBoards - " + p._title;
@@ -235,7 +235,7 @@
   $("v-next").addEventListener("click", function () { openViewer(viewerPos + 1); });
   $("v-close").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", function () { $("v-frame").src = "about:blank"; document.title = pageTitle; });
+  dlg.addEventListener("close", function () { OBPdf.stop($("v-pages"), $("v-frame")); document.title = pageTitle; });
   dlg.addEventListener("keydown", function (e) {
     if (e.key === "ArrowLeft" && viewerPos > 0) openViewer(viewerPos - 1);
     if (e.key === "ArrowRight" && viewerPos < current.length - 1) openViewer(viewerPos + 1);
