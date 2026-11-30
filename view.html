@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>OpenBoards</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("ob-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="vp">
+  <div class="vp-bar">
+    <a class="brand" href="/papers">OpenBoards</a>
+    <span class="vt" id="vt"></span>
+    <a class="vdl" id="vdl" href="#" download>Download</a>
+  </div>
+  <iframe class="vp-frame" id="vf" title="PDF preview" src="about:blank"></iframe>
+</div>
+<script src="/assets/data/papers.js"></script>
+<script src="/assets/js/config.js"></script>
+<script>
+(function () {
+  var NAMES = { math: "Mathematics", science: "Science", social: "Social Science", english: "English", hindi_a: "Hindi Course A", hindi_b: "Hindi Course B", ait: "AI / IT" };
+  var q = new URLSearchParams(location.search), s = q.get("s"), n = +q.get("n");
+  var list = (typeof DATA !== "undefined" && NAMES[s] && DATA[s]) || [], p = null;
+  for (var i = 0; i < list.length; i++) if (list[i].n === n) { p = list[i]; break; }
+  if (!p) { document.getElementById("vt").textContent = "Paper not found"; return; }
+  var rest = [];
+  if (p.type === "Sample") rest.push("Sample Paper"); else if (p.exam) rest.push(p.exam);
+  if (p.set) rest.push("Set " + p.set);
+  var title = [NAMES[s] + " " + p.year].concat(rest).join(" \u2013 ");
+  var base = (window.OB && OB.pdfBase && OB.pdfBase[s]) || "/";
+  var url = base + p.file.split("/").map(encodeURIComponent).join("/");
+  document.title = "OpenBoards - " + title;
+  document.getElementById("vt").textContent = title;
+  document.getElementById("vf").src = url;
+  document.getElementById("vdl").href = url;
+})();
+</script>
+</body>
+</html>

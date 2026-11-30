@@ -7,13 +7,12 @@
 A free, open, no-login archive of CBSE Class 10 previous year question papers.
 Preview any paper in your browser, or download a whole subject as a ZIP.
 
-[![Deploy](https://github.com/meoponly/OpenBoards/actions/workflows/deploy.yml/badge.svg)](https://github.com/meoponly/OpenBoards/actions/workflows/deploy.yml)
 ![No ads](https://img.shields.io/badge/ads-none-0f766e)
 ![No login](https://img.shields.io/badge/login-not%20needed-0f766e)
 ![No trackers](https://img.shields.io/badge/trackers-none-0f766e)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20vanilla%20JS-44403c)
 
-[**Open the site**](https://meoponly.github.io/OpenBoards/) &nbsp;|&nbsp; [**Report a problem**](https://github.com/meoponly/OpenBoards/issues) &nbsp;|&nbsp; [**Made by @meoponly**](https://github.com/meoponly)
+[**Open the site**](https://openboards.vercel.app/) &nbsp;|&nbsp; [**Report a problem**](https://github.com/meoponly/OpenBoards/issues) &nbsp;|&nbsp; [**Made by @meoponly**](https://github.com/meoponly)
 
 </div>
 
@@ -26,7 +25,7 @@ Preview any paper in your browser, or download a whole subject as a ZIP.
 - **Filters that stay out of your way**: subject, year, exam type, sort order and a search box
 - **ZIP downloads** for a whole subject, or in parts of 50 papers
 - **Light and dark mode**, remembered between visits
-- **Shareable links**, like `papers.html?subject=science`
+- **Shareable links**, like `/papers?subject=science`
 - **No ads, no login, no trackers, no framework.** Plain HTML, CSS and JavaScript
 
 ## How it works
@@ -45,26 +44,27 @@ flowchart LR
 ```text
 OpenBoards/
 ├── index.html                  landing page
-├── papers.html                 the app: sidebar, filters, table, viewer
-├── legal.html                  privacy policy and terms
+├── papers.html                 the app (served at /papers)
+├── view.html                   standalone PDF page (served at /view)
+├── legal.html                  privacy policy and terms (served at /legal)
+├── vercel.json                 clean URLs and caching
 ├── sitemap.xml
 ├── favicon.svg / .ico / .png   the OpenBoards icon
 ├── assets/
 │   ├── css/site.css            the whole theme (light + dark)
 │   ├── js/
 │   │   ├── config.js           site settings: repo, release URL, PDF locations
-│   │   └── app.js              the papers app and the light / dark switch
+│   │   ├── theme.js            light / dark switch (all pages)
+│   │   └── app.js              the papers app
 │   └── data/papers.js          the list of every paper
-├── papers/                     the PDFs, one folder per subject
-│   ├── math/  science/  social/  english/
-│   └── hindi_a/  hindi_b/  ait/
-└── .github/workflows/deploy.yml
+└── papers/                     the PDFs, one folder per subject
+    ├── math/  science/  social/  english/
+    └── hindi_a/  hindi_b/  ait/
 ```
 
 ## Run it on your computer
 
-No build step. Download the repo and open `index.html` in a browser.
-If you prefer a local server, any one will do, for example `python -m http.server` and then visit `http://localhost:8000`.
+No build step. Links are root-relative, so use a local server: `npx vercel dev`, or `python -m http.server` and open `http://localhost:8000/papers.html`.
 
 ## Add or change a paper
 
@@ -98,8 +98,7 @@ To use a different release, change `releases` in `assets/js/config.js`.
 
 ## Hosting notes
 
-The site is published with GitHub Pages (**Settings → Pages → Source: GitHub Actions**).
-GitHub limits a published Pages site to **1 GB**. If the PDFs ever outgrow that, move some subjects to a second repository with its own Pages site and point to it from `pdfBase` in `assets/js/config.js`. No other code needs to change.
+The site is hosted on **Vercel**: import the repo, leave the build command empty and the output directory as the root. `vercel.json` turns on clean URLs (`/papers`, `/legal`) and long caching for the PDFs. Every push to `main` deploys automatically. The ZIP files stay on GitHub Releases.
 
 ## Disclaimer
 

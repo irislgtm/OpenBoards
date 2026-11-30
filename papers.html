@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>OpenBoards - CBSE Class 10 Previous Year Question Papers (PDF)</title>
+<meta name="description" content="Browse and download CBSE Class 10 previous year question papers for Maths, Science, Social Science, English, Hindi and AI/IT. Free PDF viewer, no login.">
+<link rel="canonical" href="https://openboards.vercel.app/papers">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("ob-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="app">
+<div class="shell" id="shell">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <a class="sb-title" href="/" style="font-weight:700">OpenBoards</a>
+      <button class="ibtn" type="button" id="collapse" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    </div>
+    <nav class="sb-nav" id="nav" aria-label="Navigation"></nav>
+    <div class="sb-foot">
+      <button class="theme-btn" type="button" data-theme-toggle></button>
+      <div class="foot-links"><a href="/">Home</a><a href="/legal#privacy">Privacy</a><a href="/legal#terms">Terms</a></div>
+    </div>
+  </aside>
+  <section class="main">
+    <header class="m-head">
+      <button class="ibtn menu-btn" type="button" id="menu" aria-label="Open navigation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 id="title">Previous Year Papers</h1>
+    </header>
+    <div class="toolbar">
+      <div class="pills" id="pills"></div>
+      <div class="search" id="search-box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search papers by name…" aria-label="Search papers" autocomplete="off">
+        <button class="clear" type="button" id="clear" aria-label="Clear search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th><button type="button" data-sort="name">Paper <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button></th>
+          <th><button type="button" data-sort="year">Year <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button></th>
+          <th class="c-subject">Subject</th><th class="c-exam">Exam</th><th class="c-details">Details</th>
+          <th class="c-act"><span class="sr">Actions</span></th>
+        </tr></thead>
+        <tbody id="tbody"><tr><td colspan="6"><div class="empty">Loading papers…</div></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<dialog id="viewer" aria-label="Paper preview">
+  <div class="v-bar">
+    <button class="ibtn" type="button" id="v-prev" aria-label="Previous paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="ibtn" type="button" id="v-next" aria-label="Next paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <div class="v-title" id="v-title"></div>
+    <a class="v-btn" id="v-tab" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="tx">Open in new tab</span></a>
+    <a class="v-btn primary" id="v-dl" href="#" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="tx">Download</span></a>
+    <button class="ibtn" type="button" id="v-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <iframe class="v-frame" id="v-frame" title="PDF preview" src="about:blank"></iframe>
+</dialog>
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/data/papers.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
