@@ -21,9 +21,11 @@
     <a class="vdl" id="vdl" href="#" download>Download</a>
   </div>
   <iframe class="vp-frame" id="vf" title="PDF preview" src="about:blank"></iframe>
+  <div class="v-pages" id="vpg" hidden></div>
 </div>
 <script src="/assets/data/papers.js"></script>
 <script src="/assets/js/config.js"></script>
+<script src="/assets/js/pdfview.js"></script>
 <script>
 (function () {
   var NAMES = { math: "Mathematics", science: "Science", social: "Social Science", english: "English", hindi_a: "Hindi Course A", hindi_b: "Hindi Course B", ait: "AI / IT" };
@@ -39,7 +41,7 @@
   var url = base + p.file.split("/").map(encodeURIComponent).join("/");
   document.title = "OpenBoards - " + title;
   document.getElementById("vt").textContent = title;
-  document.getElementById("vf").src = url;
+  OBPdf.show(document.getElementById("vpg"), document.getElementById("vf"), url);
   document.getElementById("vdl").href = url;
 })();
 </script>
