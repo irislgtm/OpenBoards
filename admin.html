@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>OpenBoards - Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any">
+<script>try{if(localStorage.getItem("ob-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="adm">
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <b class="brand">OpenBoards</b>
+    <p id="gmsg">Admin</p>
+    <button class="ab primary" id="go" type="button">Continue with Google</button>
+  </div>
+</div>
+<div id="app" hidden>
+  <header class="ah">
+    <b class="brand">OpenBoards</b><span class="mut">Admin</span>
+    <span class="sp"></span>
+    <button class="ab" id="refresh" type="button">Refresh</button>
+    <button class="ab" id="notrack" type="button">Not counting me</button>
+    <button class="ab" id="out" type="button">Sign out</button>
+    <button class="theme-btn" type="button" data-theme-toggle></button>
+  </header>
+  <main class="am">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid" id="charts"></div>
+    <div class="grid" id="lists"></div>
+    <section class="card wide">
+      <div class="uh"><h3>Visitors <span class="mut" id="ucount"></span></h3>
+        <div class="uf"><input id="uq" type="search" placeholder="Search ID" autocomplete="off">
+        <select id="ud"><option value="">All devices</option><option value="phone">Phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop</option></select>
+        <label><input id="uo" type="checkbox"> Online only</label></div></div>
+      <div id="users"></div>
+    </section>
+    <p class="mut note" id="note"></p>
+  </main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="/assets/data/papers.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>
