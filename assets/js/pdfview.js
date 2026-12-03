@@ -13,7 +13,7 @@
       var s = document.createElement("script");
       s.src = B + "pdf.min.js";
       s.onload = function () { pdfjsLib.GlobalWorkerOptions.workerSrc = B + "pdf.worker.min.js"; ok(); };
-      s.onerror = function () { loading = null; bad(); };
+      s.onerror = function () { loading = null; bad(new Error("pdfjs-script-blocked")); };
       document.head.appendChild(s);
     }));
   }
@@ -43,8 +43,9 @@
         });
       })(n);
       return chain;
-    }).catch(function () {
-      if (window.OBT) OBT.ev("err", "pdf", url.slice(-80));
+    }).catch(function (err) {
+      var why = (err && (err.name || err.message)) || "unknown";
+      if (window.OBT) OBT.ev("err", "pdf", (why + " " + url.slice(-60)).slice(0, 100));
       if (t === token) box.innerHTML = '<div class="pdf-msg">Could not show this paper here. <a href="' + url + '" download>Download the PDF</a></div>';
     });
   }
