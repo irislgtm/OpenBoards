@@ -30,10 +30,13 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
+  var track = function () { if (window.OBT) OBT.ev.apply(OBT, arguments); };
+  var vId = "", vAt = 0;
+  function flushView() { if (vId && vAt) track("read", vId, "", (Date.now() - vAt) / 1000); vId = ""; vAt = 0; }
   var shell = $("shell"), nav = $("nav"), title = $("title"), pills = $("pills"), count = $("count"),
       tbody = $("tbody"), search = $("q"), searchBox = $("search-box"), dlg = $("viewer");
   var state = { subject: "all", year: "all", exam: "all", sort: "new", q: "" };
-  var all = [], current = [], viewerPos = -1, openDd = null, pageTitle = document.title;
+  var sTimer, all = [], current = [], viewerPos = -1, openDd = null, pageTitle = document.title;
 
   /* ---------- data ---------- */
   function sizeLabel(bytes) {
@@ -160,10 +163,12 @@
     if (opt) {
       var k = dd.dataset.k, v = opt.dataset.v;
       closeMenus();
+      track("flt", k, v);
       if (k === "subject") go(v, true); else { state[k] = v; render(); }
       return;
     }
-    if (e.target.closest(".dd-menu a")) { closeMenus(); return; }
+    var za = e.target.closest(".dd-menu a");
+    if (za) { track("zip", (za.getAttribute("href") || "").split("/").pop()); closeMenus(); return; }
     var btn = e.target.closest(".pill");
     if (!btn) return;
     var wasOpen = openDd === dd;
@@ -195,7 +200,12 @@
     tbody.appendChild(frag);
   }
   tbody.addEventListener("click", function (e) {
-    if (e.target.closest("a")) return;
+    var dla = e.target.closest("a");
+    if (dla) {
+      var r0 = e.target.closest("tr[data-idx]"), p0 = r0 && current[+r0.dataset.idx];
+      if (p0 && dla.hasAttribute("download")) track("dl", p0._s.key + "-" + p0.n, "list");
+      return;
+    }
     var tr = e.target.closest("tr[data-idx]");
     if (tr) openViewer(+tr.dataset.idx);
   });
@@ -211,6 +221,8 @@
     state.q = search.value;
     searchBox.classList.toggle("has-q", !!state.q);
     renderTable();
+    clearTimeout(sTimer);
+    sTimer = setTimeout(function () { if (state.q.trim().length > 1) track("srch", "", state.q.trim().toLowerCase(), current.length); }, 900);
   });
   $("clear").addEventListener("click", function () {
     search.value = ""; state.q = ""; searchBox.classList.remove("has-q"); renderTable(); search.focus();
@@ -220,7 +232,8 @@
   function openViewer(pos) {
     var p = current[pos];
     if (!p) return;
-    viewerPos = pos;
+    flushView();
+    viewerPos = pos; vId = p._s.key + "-" + p.n; vAt = Date.now(); track("open", vId, "modal");
     $("v-title").textContent = p._title;
     var small = document.createElement("small");
     small.textContent = "Paper " + (pos + 1) + " of " + current.length;
@@ -233,12 +246,29 @@
   }
   $("v-prev").addEventListener("click", function () { openViewer(viewerPos - 1); });
   $("v-next").addEventListener("click", function () { openViewer(viewerPos + 1); });
+  $("v-dl").addEventListener("click", function () { if (vId) track("dl", vId, "viewer"); });
   $("v-close").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", function () { OBPdf.stop($("v-pages"), $("v-frame")); document.title = pageTitle; });
+  dlg.addEventListener("close", function () { flushView(); OBPdf.stop($("v-pages"), $("v-frame")); document.title = pageTitle; });
   dlg.addEventListener("keydown", function (e) {
     if (e.key === "ArrowLeft" && viewerPos > 0) openViewer(viewerPos - 1);
     if (e.key === "ArrowRight" && viewerPos < current.length - 1) openViewer(viewerPos + 1);
+  });
+
+  /* ---------- share menu (top corner) ---------- */
+  var sWrap = $("share-wrap"), sPop = $("share-pop"), sBtn = $("share-btn");
+  function closeShare() { sPop.hidden = true; sBtn.setAttribute("aria-expanded", "false"); }
+  sBtn.addEventListener("click", function () { var o = sPop.hidden; sPop.hidden = !o; sBtn.setAttribute("aria-expanded", String(o)); });
+  document.addEventListener("click", function (e) { if (!sPop.hidden && !sWrap.contains(e.target)) closeShare(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeShare(); });
+  sPop.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { closeShare(); return; }
+    var c = e.target.closest("#share-copy"); if (!c) return;
+    var url = location.origin + "/?ref=copy";
+    track("share", "copy", location.pathname);
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(function () { window.prompt("Copy this link", url); });
+    c.textContent = "Copied!";
+    setTimeout(function () { c.textContent = "Copy link"; closeShare(); }, 900);
   });
 
   /* ---------- shell: collapse / drawer ---------- */
