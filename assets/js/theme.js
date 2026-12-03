@@ -14,6 +14,7 @@
     if (!e.target.closest("[data-theme-toggle]")) return;
     var dark = root.classList.toggle("dark");
     try { localStorage.setItem("ob-theme", dark ? "dark" : "light"); } catch (err) {}
+    if (window.OBT) OBT.ev("theme", dark ? "dark" : "light");
     paint();
   });
   paint();
