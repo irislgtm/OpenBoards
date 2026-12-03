@@ -28,12 +28,22 @@
     <div class="sb-foot">
       <button class="theme-btn" type="button" data-theme-toggle></button>
       <div class="foot-links"><a href="/">Home</a><a href="/legal#privacy">Privacy</a><a href="/legal#terms">Terms</a></div>
+      <div class="credit">UI inspired by PyqHub</div>
     </div>
   </aside>
   <section class="main">
     <header class="m-head">
       <button class="ibtn menu-btn" type="button" id="menu" aria-label="Open navigation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <h1 id="title">Previous Year Papers</h1>
+      <div class="share-wrap" id="share-wrap">
+        <button class="ibtn" type="button" id="share-btn" aria-label="Share OpenBoards" aria-haspopup="menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+        <div class="share-pop" id="share-pop" role="menu" hidden>
+          <a role="menuitem" data-share="wa" href="https://wa.me/?text=Free%20CBSE%20Class%2010%20previous%20year%20papers%2C%20no%20login%3A%20https%3A%2F%2Fopenboards.vercel.app%2F%3Fref%3Dwa" target="_blank" rel="noopener">WhatsApp</a>
+          <a role="menuitem" data-share="tg" href="https://t.me/share/url?url=https%3A%2F%2Fopenboards.vercel.app%2F%3Fref%3Dtg&text=Free%20CBSE%20Class%2010%20previous%20year%20papers%2C%20no%20login" target="_blank" rel="noopener">Telegram</a>
+          <a role="menuitem" data-share="rd" href="https://www.reddit.com/submit?url=https%3A%2F%2Fopenboards.vercel.app%2F%3Fref%3Drd&title=OpenBoards%20-%20Free%20CBSE%20Class%2010%20previous%20year%20papers" target="_blank" rel="noopener">Reddit</a>
+          <button role="menuitem" type="button" id="share-copy">Copy link</button>
+        </div>
+      </div>
     </header>
     <div class="toolbar">
       <div class="pills" id="pills"></div>
@@ -71,6 +81,7 @@
 <script src="/assets/js/theme.js"></script>
 <script src="/assets/data/papers.js"></script>
 <script src="/assets/js/config.js"></script>
+<script src="/assets/js/track.js"></script>
 <script src="/assets/js/pdfview.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
