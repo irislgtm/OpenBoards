@@ -57,7 +57,7 @@
         var rest = [];
         if (p.type === "Sample") rest.push("Sample Paper"); else if (p.exam) rest.push(p.exam);
         if (p.set) rest.push("Set " + p.set);
-        rest.push("Paper " + p.n);
+        rest.push("Paper " + p.yn);
         p._s = s; p._si = si; p._i = i;
         p._title = [s.name + " " + p.year].concat(rest).join(" \u2013 ");
         p._hay = (p._title + " " + (p.exam || "") + " " + (p.source || "")).toLowerCase();
@@ -68,12 +68,8 @@
   function scope() {
     return all.filter(function (p) { return state.subject === "all" || p._s.key === state.subject; });
   }
-  /* inside one year: Main, then Compartment, then Sample; then set / paper code; then paper number */
-  var EXAM = { Main: 0, Compartment: 1, Sample: 2 };
-  function inner(a, b) {
-    var ea = EXAM[a.exam] != null ? EXAM[a.exam] : 9, eb = EXAM[b.exam] != null ? EXAM[b.exam] : 9;
-    return (ea - eb) || ((+a.set || 0) - (+b.set || 0)) || (a.n - b.n);
-  }
+  /* inside one year: by the per-year paper number (1, 2, 3 ...), worked out in config.js */
+  function inner(a, b) { return a.yn - b.yn; }
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var list = scope().filter(function (p) {
