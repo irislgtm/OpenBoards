@@ -21,14 +21,14 @@
   $("out").onclick = function () { auth.signOut(); };
   function paintNT() { var on = localStorage.getItem("ob-notrack") === "1"; $("notrack").textContent = on ? "Not counting me" : "Counting me"; }
   $("notrack").onclick = function () { try { localStorage.setItem("ob-notrack", localStorage.getItem("ob-notrack") === "1" ? "0" : "1"); } catch (e) {} paintNT(); };
-  $("refresh").onclick = load;
+  $("refresh").onclick = function () { build(); render(); };
   auth.onAuthStateChanged(function (u) {
     clearInterval(timer);
-    if (!u) return gate("Admin");
+    if (!u) { db.ref("ob").off(); listening = false; V = {}; L = []; users = []; return gate("Admin"); }
     db.ref("ob/v").limitToFirst(1).once("value").then(function () {
       $("gate").hidden = true; $("app").hidden = false; paintNT();
       db.ref("ob/online").on("value", function (s) { ONL = s.val() || {}; if (users.length) renderLive(); });
-      load(); timer = setInterval(load, 60000);
+      listen(); timer = setInterval(function () { if (users.length) renderLive(); }, 20000);
     }).catch(function () { auth.signOut(); gate("Access denied."); });
   });
 
@@ -50,12 +50,16 @@
   var isOn = function (id) { return ONL[id] && Date.now() - ONL[id].t < 100000; };
 
   /* ---------- data ---------- */
-  function load() {
-    Promise.all([db.ref("ob/v").once("value"), db.ref("ob/log").limitToLast(5000).once("value")]).then(function (r) {
-      V = r[0].val() || {}; L = []; r[1].forEach(function (c) { L.push(c.val()); });
-      users = Object.keys(V).map(function (id) { var u = V[id]; u.id = id; return u; });
-      render();
-    }).catch(function () {});
+  var listening = false, rd = 0;
+  function build() { users = Object.keys(V).map(function (id) { var u = V[id]; u.id = id; return u; }); }
+  function sched() { if (rd) return; rd = setTimeout(function () { rd = 0; build(); render(); }, 1200); }
+  function listen() {
+    if (listening) return; listening = true;
+    var v = db.ref("ob/v"), lg = db.ref("ob/log").limitToLast(5000);
+    v.on("child_added", function (s) { V[s.key] = s.val(); sched(); });
+    v.on("child_changed", function (s) { V[s.key] = s.val(); sched(); });
+    v.on("child_removed", function (s) { delete V[s.key]; sched(); });
+    lg.on("child_added", function (s) { L.push(s.val()); if (L.length > 5000) L.shift(); sched(); });
   }
   function sum(f) { return users.reduce(function (a, u) { return a + (u[f] || 0); }, 0); }
   function render() {
