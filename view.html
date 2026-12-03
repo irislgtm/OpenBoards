@@ -25,6 +25,7 @@
 </div>
 <script src="/assets/data/papers.js"></script>
 <script src="/assets/js/config.js"></script>
+<script src="/assets/js/track.js"></script>
 <script src="/assets/js/pdfview.js"></script>
 <script>
 (function () {
@@ -40,6 +41,7 @@
   var base = (window.OB && OB.pdfBase && OB.pdfBase[s]) || "/";
   var url = base + p.file.split("/").map(encodeURIComponent).join("/");
   document.title = "OpenBoards - " + title;
+  if (window.OBT) OBT.ev("open", s + "-" + n, "tab");
   document.getElementById("vt").textContent = title;
   OBPdf.show(document.getElementById("vpg"), document.getElementById("vf"), url);
   document.getElementById("vdl").href = url;
