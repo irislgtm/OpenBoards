@@ -249,3 +249,11 @@ html.dark .vp-bar .vdl{color:#042f2e}
 .pdf-msg{padding:24px 12px;text-align:center;color:var(--text-muted)}
 .pdf-msg a{color:var(--accent-text);font-weight:600}
 .vp-frame,.vp .v-pages{min-height:0}
+
+/* ---------- share menu on /papers + footer credit ---------- */
+.share-wrap{position:relative;margin-left:auto}
+.share-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:160px;padding:6px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.share-pop[hidden]{display:none}
+.share-pop a,.share-pop button{display:block;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--fg);font:inherit;font-size:.875rem;text-align:left;cursor:pointer}
+.share-pop a:hover,.share-pop button:hover{background:var(--muted-bg)}
+.credit{margin-top:8px;font-size:.6875rem;color:var(--text-muted)}
