@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35805778/README.md)
 <div align="center">
 
 # OpenBoards
@@ -9,7 +10,7 @@ Preview any paper in your browser, or download a whole subject as a ZIP.
 
 ![No ads](https://img.shields.io/badge/ads-none-0f766e)
 ![No login](https://img.shields.io/badge/login-not%20needed-0f766e)
-![No trackers](https://img.shields.io/badge/trackers-none-0f766e)
+![Anonymous stats](https://img.shields.io/badge/stats-anonymous-0f766e)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20vanilla%20JS-44403c)
 
 [**Open the site**](https://openboards.vercel.app/) &nbsp;|&nbsp; [**Report a problem**](https://github.com/meoponly/OpenBoards/issues) &nbsp;|&nbsp; [**Made by @meoponly**](https://github.com/meoponly)
@@ -26,7 +27,7 @@ Preview any paper in your browser, or download a whole subject as a ZIP.
 - **ZIP downloads** for a whole subject, or in parts of 50 papers
 - **Light and dark mode**, remembered between visits
 - **Shareable links**, like `/papers?subject=science`
-- **No ads, no login, no trackers, no framework.** Plain HTML, CSS and JavaScript
+- **No ads, no login, no framework.** Plain HTML, CSS and JavaScript. Anonymous usage stats only (no names, no IP addresses, Do Not Track respected)
 
 ## How it works
 
@@ -45,6 +46,8 @@ flowchart LR
 OpenBoards/
 ├── index.html                  landing page
 ├── papers.html                 the app (served at /papers)
+├── admin.html                  private stats dashboard (served at /admin)
+├── api/geo.js                  returns country only, for stats
 ├── view.html                   standalone PDF page (served at /view)
 ├── legal.html                  privacy policy and terms (served at /legal)
 ├── vercel.json                 clean URLs and caching
@@ -54,6 +57,8 @@ OpenBoards/
 │   ├── css/site.css            the whole theme (light + dark)
 │   ├── js/
 │   │   ├── config.js           site settings: repo, release URL, PDF locations
+│   │   ├── track.js            anonymous usage stats (public pages)
+│   │   ├── admin.js            the /admin dashboard
 │   │   ├── theme.js            light / dark switch (all pages)
 │   │   └── app.js              the papers app
 │   └── data/papers.js          the list of every paper
@@ -95,6 +100,10 @@ The "Download ZIP" menu links to files attached to the **v1.0.0** release of thi
 - parts of 50 papers: `math_part1.zip` to `math_part5.zip`, `science_part1.zip` to `science_part3.zip`, and so on
 
 To use a different release, change `releases` in `assets/js/config.js`.
+
+## Analytics and /admin
+
+Public pages send anonymous usage events (see the Privacy page) to a Firebase Realtime Database. `/admin` reads them, but **access is decided by the database rules, not by this code**: only one Google account, named in the rules (never in this repo), can read the data. Anyone else who signs in is refused and signed out. Visitors can only write their own records and cannot read anything. Keep the rules file out of the repo.
 
 ## Hosting notes
 
