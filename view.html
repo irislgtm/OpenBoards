@@ -37,7 +37,7 @@
   var rest = [];
   if (p.type === "Sample") rest.push("Sample Paper"); else if (p.exam) rest.push(p.exam);
   if (p.set) rest.push("Set " + p.set);
-  rest.push("Paper " + p.n);
+  rest.push("Paper " + p.yn);
   var title = [NAMES[s] + " " + p.year].concat(rest).join(" \u2013 ");
   var base = (window.OB && OB.pdfBase && OB.pdfBase[s]) || "/";
   var url = base + p.file.split("/").map(encodeURIComponent).join("/");
