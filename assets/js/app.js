@@ -57,6 +57,7 @@
         var rest = [];
         if (p.type === "Sample") rest.push("Sample Paper"); else if (p.exam) rest.push(p.exam);
         if (p.set) rest.push("Set " + p.set);
+        rest.push("Paper " + p.n);
         p._s = s; p._si = si; p._i = i;
         p._title = [s.name + " " + p.year].concat(rest).join(" \u2013 ");
         p._hay = (p._title + " " + (p.exam || "") + " " + (p.source || "")).toLowerCase();
@@ -66,6 +67,12 @@
   }
   function scope() {
     return all.filter(function (p) { return state.subject === "all" || p._s.key === state.subject; });
+  }
+  /* inside one year: Main, then Compartment, then Sample; then set / paper code; then paper number */
+  var EXAM = { Main: 0, Compartment: 1, Sample: 2 };
+  function inner(a, b) {
+    var ea = EXAM[a.exam] != null ? EXAM[a.exam] : 9, eb = EXAM[b.exam] != null ? EXAM[b.exam] : 9;
+    return (ea - eb) || ((+a.set || 0) - (+b.set || 0)) || (a.n - b.n);
   }
   function filtered() {
     var q = state.q.trim().toLowerCase();
@@ -79,7 +86,7 @@
       if (s === "az") return a._title.localeCompare(b._title, undefined, { numeric: true });
       if (s === "za") return b._title.localeCompare(a._title, undefined, { numeric: true });
       var d = (a.year - b.year) * (s === "old" ? 1 : -1);
-      return d || (a._si - b._si) || (a._i - b._i);
+      return d || (a._si - b._si) || inner(a, b);
     });
     return list;
   }
@@ -191,7 +198,7 @@
         '<td class="name">' + p._title + "</td><td>" + p.year + "</td>" +
         '<td class="c-subject"><span class="sub-tag"><span class="dot" style="background:' + p._s.color + '"></span>' + p._s.name + "</span></td>" +
         '<td class="c-exam">' + (p.exam || "") + "</td>" +
-        '<td class="c-details">' + sizeLabel(p.size) + " &nbsp;#" + p.n + "</td>" +
+        '<td class="c-details">' + sizeLabel(p.size) + "</td>" +
         '<td class="c-act"><div class="act"><button class="open-btn" type="button" data-open>' + ICON.eye + "Open</button>" +
         '<a class="ibtn" href="' + fileUrl(p) + '" download aria-label="Download ' + p._title + '" title="Download PDF">' + ICON.dl + "</a></div></td>";
       frag.appendChild(tr);
