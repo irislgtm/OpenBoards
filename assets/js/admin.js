@@ -39,7 +39,7 @@
   function ptitle(id) {
     var m = /^([a-z_]+)-(\d+)$/.exec(id || ""); if (!m || typeof DATA === "undefined" || !DATA[m[1]]) return id || "";
     var p = DATA[m[1]].filter(function (x) { return x.n === +m[2]; })[0];
-    return p ? NAMES[m[1]] + " " + p.year + (p.exam ? " \u2013 " + p.exam : "") + (p.set ? " \u2013 Set " + p.set : "") : id;
+    return p ? NAMES[m[1]] + " " + p.year + (p.exam ? " \u2013 " + p.exam : "") + (p.set ? " \u2013 Set " + p.set : "") + " \u2013 Paper " + p.n : id;
   }
   function tally(list, fn) { var o = {}; list.forEach(function (x) { var k = fn(x); if (k == null || k === "") return; o[k] = (o[k] || 0) + 1; }); return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
   function kpi(l, v, s, live) { return '<div class="kpi' + (live ? " live" : "") + '"><b>' + esc(v) + "</b><span>" + esc(l) + "</span>" + (s ? "<i>" + esc(s) + "</i>" : "") + "</div>"; }
