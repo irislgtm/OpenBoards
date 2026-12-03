@@ -44,6 +44,7 @@
       })(n);
       return chain;
     }).catch(function () {
+      if (window.OBT) OBT.ev("err", "pdf", url.slice(-80));
       if (t === token) box.innerHTML = '<div class="pdf-msg">Could not show this paper here. <a href="' + url + '" download>Download the PDF</a></div>';
     });
   }
