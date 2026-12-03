@@ -6,6 +6,13 @@
               repo with its own Pages site and put its address here, for example:
               science: "https://meoponly.github.io/OpenBoards-papers/"  */
 window.OB = {
+  firebase: {
+    apiKey: "AIzaSyD1WCOzRfz13BBTGnwMLOcNrdJcTxa5Wrs",
+    authDomain: "meoponly-dev.firebaseapp.com",
+    databaseURL: "https://meoponly-dev-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "meoponly-dev",
+    appId: "1:842770018994:web:eb2bdf96a9f135a9220fab"
+  },
   repo: "https://github.com/meoponly/OpenBoards",
   releases: "https://github.com/meoponly/OpenBoards/releases/download/v1.0.0/",
   pdfBase: { math: "", science: "", social: "", english: "", hindi_a: "", hindi_b: "", ait: "" }
