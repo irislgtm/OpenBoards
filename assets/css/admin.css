@@ -1,0 +1,43 @@
+/* OpenBoards - /admin dashboard */
+body.adm{background:var(--bg);color:var(--fg);min-height:100vh}
+.mut{color:var(--text-muted)}
+.gate{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
+.gate-card{width:min(340px,100%);text-align:center;padding:28px 20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.gate-card .brand{font-size:1.25rem}.gate-card p{margin:10px 0 18px;color:var(--text-muted)}
+.ab{height:34px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer}
+.ab:hover{background:var(--muted-bg)}.ab.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+html.dark .ab.primary{color:#042f2e}
+.ah{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+.ah .sp{flex:1}.ah .brand{font-weight:700}
+.ah .theme-btn{width:auto;margin:0;height:34px;padding:0 10px}
+.am{max-width:1100px;margin:0 auto;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:1.5rem;line-height:1.1}.kpi span{font-size:.8125rem;color:var(--text-muted)}.kpi i{font-style:normal;font-size:.75rem;color:var(--accent-text)}
+.kpi.live b{color:var(--accent-text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.card{padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0}
+.card.wide{grid-column:1/-1}.card h3{margin:0 0 10px;font-size:.9375rem}
+.chart{width:100%;height:auto;display:block}.chart rect{fill:var(--accent)}.chart text{font-size:10px;fill:var(--text-muted)}
+.chart polyline{fill:none;stroke:var(--accent);stroke-width:2}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.rows li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.8125rem}
+.rows .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .bar{height:6px;border-radius:4px;background:var(--muted-bg);overflow:hidden}.rows .bar i{display:block;height:100%;background:var(--accent)}
+.uh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.uh h3{margin:0}
+.uf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8125rem}
+.uf input[type=search],.uf select{height:32px;padding:0 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+#users details{border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:var(--surface)}
+#users summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;cursor:pointer;list-style:none;font-size:.8125rem}
+#users summary::-webkit-details-marker{display:none}
+#users summary code{color:var(--text-muted)}.num b{font-weight:700}
+.st{display:inline-flex;align-items:center;gap:6px;min-width:96px;color:var(--text-muted)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--border-strong,#999)}
+.st.on{color:var(--accent-text);font-weight:600}.st.on i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.tag{padding:2px 8px;border-radius:999px;background:var(--muted-bg);font-weight:600}
+.ud{padding:4px 12px 12px;border-top:1px solid var(--border)}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 14px;margin:10px 0;font-size:.8125rem}
+.dg div span{display:block;font-size:.6875rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.ev{margin:0;padding:0;list-style:none;font-size:.78rem;max-height:220px;overflow:auto}
+.ev li{display:flex;gap:10px;padding:3px 0;border-bottom:1px dashed var(--border)}.ev time{color:var(--text-muted);white-space:nowrap}
+.note{font-size:.75rem;margin-top:12px}
